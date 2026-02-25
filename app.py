@@ -452,26 +452,28 @@ def salva_profilo(p):
     conn.close()
 
 
-# ─── Sidebar ──────────────────────────────────────────────────────────────────
-with st.sidebar:
-    st.markdown("""
-    <div style='margin-bottom:2rem'>
-        <div style='font-family:Cormorant Garamond,serif;font-size:1.8rem;font-weight:600;color:#F5F0E8;line-height:1'>Atlas</div>
-        <div style='font-size:0.72rem;text-transform:uppercase;letter-spacing:0.14em;color:rgba(245,240,232,0.45);margin-top:0.2rem'>Impact SB · v3.0</div>
+# ─── Header ───────────────────────────────────────────────────────────────────
+st.markdown("""
+<div style='display:flex;align-items:center;margin-bottom:1.5rem;padding-bottom:1.2rem;border-bottom:1px solid rgba(255,255,255,0.08)'>
+    <div>
+        <span style='font-family:Cormorant Garamond,serif;font-size:2rem;font-weight:600;color:#F5F0E8'>Atlas</span>
+        <span style='font-size:0.72rem;text-transform:uppercase;letter-spacing:0.14em;color:rgba(245,240,232,0.4);margin-left:0.8rem'>Impact SB · Co-Housing Intergenerazionale</span>
     </div>
-    """, unsafe_allow_html=True)
-    pagina = st.radio("", ["🏠  Dashboard", "💬  Registrazione AI", "🔍  Matching", "📊  Report ESG", "⚙️  Impostazioni"])
-    st.markdown("""
-    <div style='position:absolute;bottom:2rem;left:1.8rem;right:1.8rem;border-top:1px solid rgba(255,255,255,0.08);padding-top:1rem'>
-        <div style='font-size:0.72rem;color:rgba(245,240,232,0.35);line-height:1.6'>
-            Co-Housing Intergenerazionale<br>Powered by Claude AI
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
+</div>
+""", unsafe_allow_html=True)
+
+# ─── Navigazione a Tab ────────────────────────────────────────────────────────
+tab1, tab2, tab3, tab4, tab5 = st.tabs([
+    "🏠 Dashboard",
+    "💬 Registrazione AI",
+    "🔍 Matching",
+    "📊 Report ESG",
+    "⚙️ Impostazioni"
+])
 
 
 # ─── DASHBOARD ────────────────────────────────────────────────────────────────
-if pagina == "🏠  Dashboard":
+with tab1:
     conn = get_conn()
     n_a = conn.execute("SELECT COUNT(*) FROM anziani").fetchone()[0]
     n_g = conn.execute("SELECT COUNT(*) FROM giovani").fetchone()[0]
@@ -511,7 +513,7 @@ if pagina == "🏠  Dashboard":
 
 
 # ─── REGISTRAZIONE AI ─────────────────────────────────────────────────────────
-elif pagina == "💬  Registrazione AI":
+with tab2:
     st.markdown('<div class="section-label">Registrazione con Atlas AI</div>', unsafe_allow_html=True)
     st.markdown("<h2 style='margin-top:0;font-size:2rem'>Parla con Atlas</h2>", unsafe_allow_html=True)
 
@@ -565,7 +567,7 @@ elif pagina == "💬  Registrazione AI":
 
 
 # ─── MATCHING ─────────────────────────────────────────────────────────────────
-elif pagina == "🔍  Matching":
+with tab3:
     st.markdown('<div class="section-label">Motore di compatibilità</div>', unsafe_allow_html=True)
     st.markdown("<h2 style='margin-top:0;font-size:2rem'>Matching Intelligente</h2>", unsafe_allow_html=True)
 
@@ -617,7 +619,7 @@ elif pagina == "🔍  Matching":
 
 
 # ─── REPORT ESG ───────────────────────────────────────────────────────────────
-elif pagina == "📊  Report ESG":
+with tab4:
     st.markdown('<div class="section-label">Impatto Sociale & Ambientale</div>', unsafe_allow_html=True)
     st.markdown("<h2 style='margin-top:0;font-size:2rem'>Report ESG</h2>", unsafe_allow_html=True)
 
@@ -674,7 +676,7 @@ SDGs              : 1, 3, 10, 11, 13"""
 
 
 # ─── IMPOSTAZIONI ─────────────────────────────────────────────────────────────
-elif pagina == "⚙️  Impostazioni":
+with tab5:
     st.markdown('<div class="section-label">Configurazione</div>', unsafe_allow_html=True)
     st.markdown("<h2 style='margin-top:0;font-size:2rem'>Impostazioni</h2>", unsafe_allow_html=True)
 
